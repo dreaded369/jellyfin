@@ -161,7 +161,9 @@ namespace MediaBrowser.MediaEncoding.Probing
             info.IndexNumber = FFProbeHelpers.GetDictionaryNumericValue(tags, "episode_sort") ??
                                FFProbeHelpers.GetDictionaryNumericValue(tags, "episode_id");
             info.ShowName = tags.GetValueOrDefault("show_name", "show");
-            info.ProductionYear = FFProbeHelpers.GetDictionaryNumericValue(tags, "date");
+            info.ProductionYear =
+                FFProbeHelpers.GetDictionaryNumericValue(tags, "originalyear") ??
+                FFProbeHelpers.GetDictionaryNumericValue(tags, "date");
 
             // Several different forms of retail/premiere date
             info.PremiereDate =
@@ -170,7 +172,8 @@ namespace MediaBrowser.MediaEncoding.Probing
                 FFProbeHelpers.GetDictionaryDateTime(tags, "retail date") ??
                 FFProbeHelpers.GetDictionaryDateTime(tags, "retail_date") ??
                 FFProbeHelpers.GetDictionaryDateTime(tags, "date_released") ??
-                FFProbeHelpers.GetDictionaryDateTime(tags, "originalyear") ??
+                FFProbeHelpers.GetDictionaryDateTime(tags, "originaldate") ??
+                FFProbeHelpers.GetDictionaryNumericValue(tags, "originalyear") ??
                 FFProbeHelpers.GetDictionaryDateTime(tags, "date") ??
                 FFProbeHelpers.GetDictionaryDateTime(tags, "creation_time");
 
